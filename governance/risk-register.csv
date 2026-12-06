@@ -1,0 +1,9 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R-01,Prompt injection: a user manipulates the assistant to ignore its rules or reveal the system prompt,High,High,High,Injection pattern guard in assistant.py; blocked requests logged as GOVERNANCE_CONTROL_TRIGGERED; add output filtering and red-team tests,Security Engineer
+R-02,Sensitive information disclosure: customer e-mails and phone numbers are sent to the external AI model,High,High,High,Mandatory PII masking in privacy.py before any model call; unit tests; extend to names/addresses/card numbers,Data Protection Officer
+R-03,Incorrect AI-generated responses (hallucinations) give customers wrong information,Medium,Medium,Medium,AI disclosure label on every response; knowledge-base grounding; sampled quality review of responses,AI Product Owner
+R-04,Lack of human oversight: AI makes decisions on loans refunds legal or account matters,Medium,High,High,Rule-based escalation in human_review.py with PENDING_REVIEW status; no AI answer for such requests,Compliance Manager
+R-05,Unauthorized data access: audit logs or review tickets are read by unauthorized staff,Low,High,Medium,Logs store no raw text or secrets; restrict log file permissions; role-based access in production,IT Operations Lead
+R-06,Secrets leakage: API keys or tokens end up in logs or the repository,Low,High,Medium,Automatic redaction of secret keys and values in audit_logger.py; secrets only in environment variables; secret scanning on GitHub,DevOps Engineer
+R-07,Missing audit trail: governance events are not recorded so incidents cannot be investigated,Low,Medium,Low,Five mandatory event types with timestamps; CI tests verify logging; log retention policy,Compliance Manager
+R-08,Governance controls silently removed or broken by a code change,Medium,High,High,GitHub Actions governance-checks.yml fails the build if files or tests are missing; branch protection,DevOps Engineer
